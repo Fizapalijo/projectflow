@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2D42;
+    --navy-light: #243A52;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F8F5EF;
+    --cream-dark: #EDE8DF;
+    --text-main: #0D1B2A;
+    --text-muted: #5A6A7A;
+    --text-light: #8A9AAA;
+    --white: #ffffff;
+    --border: rgba(13,27,42,0.1);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-main); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(248,245,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); letter-spacing: -0.5px; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-cta { background: var(--navy); color: var(--white); border: none; padding: 10px 22px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--navy-mid); }
+
+  /* HERO */
+  .hero {
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 8% 80px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; color: var(--gold);
+    letter-spacing: 0.8px; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 4.5vw, 62px);
+    line-height: 1.1;
+    color: var(--navy);
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p {
+    font-size: 17px; line-height: 1.7; color: var(--text-muted);
+    max-width: 480px; margin-bottom: 36px;
+  }
+  .hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: var(--white);
+    padding: 14px 28px; border-radius: 7px;
+    font-size: 15px; font-weight: 500; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s; letter-spacing: -0.2px;
+  }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(13,27,42,0.18); }
+  .btn-secondary {
+    background: transparent; color: var(--navy);
+    padding: 14px 28px; border-radius: 7px;
+    font-size: 15px; font-weight: 500;
+    border: 1px solid var(--border); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--navy); background: rgba(13,27,42,0.04); }
+  .play-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+  .play-icon::after { content: ''; border-left: 6px solid white; border-top: 4px solid transparent; border-bottom: 4px solid transparent; margin-left: 2px; }
+  .hero-social-proof { margin-top: 44px; display: flex; align-items: center; gap: 14px; }
+  .avatars { display: flex; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--cream); margin-right: -8px; overflow: hidden; }
+  .avatar-1 { background: #3B5998; }
+  .avatar-2 { background: #7B68EE; }
+  .avatar-3 { background: #2E8B57; }
+  .avatar-4 { background: #CD853F; }
+  .proof-text { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+  .proof-text strong { color: var(--navy); font-weight: 600; }
+  .stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+
+  /* HERO VISUAL */
+  .hero-visual { position: relative; }
+  .dashboard-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(13,27,42,0.1), 0 4px 16px rgba(13,27,42,0.06);
+    position: relative; overflow: hidden;
+  }
+  .dashboard-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--navy) 100%);
+  }
+  .dc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .dc-title { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .dc-date { font-size: 12px; color: var(--text-light); }
+  .progress-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+  .progress-item {}
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .progress-label span:first-child { font-size: 13px; color: var(--text-main); font-weight: 500; }
+  .progress-label span:last-child { font-size: 12px; color: var(--text-light); }
+  .progress-bar { height: 6px; background: var(--cream-dark); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; }
+  .fill-gold { background: var(--gold); }
+  .fill-navy { background: var(--navy); }
+  .fill-teal { background: #2A9D8F; }
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 16px; }
+  .stat-box { background: var(--cream); border-radius: 8px; padding: 12px; text-align: center; }
+  .stat-num { font-size: 20px; font-weight: 600; color: var(--navy); font-family: 'DM Serif Display', serif; }
+  .stat-lbl { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  .floating-notif {
+    position: absolute; top: -18px; right: -14px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 12px; color: var(--navy); font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  .notif-dot { width: 8px; height: 8px; border-radius: 50%; background: #2A9D8F; flex-shrink: 0; }
+  .floating-badge {
+    position: absolute; bottom: -16px; left: 20px;
+    background: var(--navy); color: var(--white);
+    border-radius: 10px; padding: 10px 16px;
+    font-size: 12px; font-weight: 500;
+    box-shadow: 0 8px 20px rgba(13,27,42,0.25);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .badge-icon { font-size: 16px; }
+
+  /* LOGOS STRIP */
+  .logos-strip {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 8%;
+    display: flex; align-items: center; justify-content: center; gap: 60px; flex-wrap: wrap;
+  }
+  .logos-strip p { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-light); font-weight: 600; flex-basis: 100%; text-align: center; margin-bottom: 20px; }
+  .logo-item { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--cream-dark); letter-spacing: -0.5px; filter: grayscale(1) opacity(0.5); }
+
+  /* FEATURES */
+  .features { padding: 100px 8%; max-width: 1280px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); margin-bottom: 14px; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(30px, 3.5vw, 48px); line-height: 1.15; color: var(--navy); letter-spacing: -0.8px; max-width: 600px; margin-bottom: 60px; }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 28px;
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(13,27,42,0.1); border-color: rgba(13,27,42,0.15); }
+  .feature-card.featured { background: var(--navy); border-color: var(--navy); }
+  .feature-card.featured * { color: rgba(255,255,255,0.85) !important; }
+  .feature-card.featured .feature-title { color: var(--white) !important; }
+  .feature-card.featured .feature-icon { background: rgba(255,255,255,0.1); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: var(--cream); margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feature-icon svg { width: 22px; height: 22px; }
+  .feature-title { font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+  .feature-desc { font-size: 14px; line-height: 1.65; color: var(--text-muted); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--navy); padding: 100px 8%; }
+  .testimonials-inner { max-width: 1280px; margin: 0 auto; }
+  .testimonials .section-label { color: var(--gold); }
+  .testimonials .section-title { color: var(--white); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .testi-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 28px;
+    transition: transform 0.2s;
+  }
+  .testi-card:hover { transform: translateY(-3px); }
+  .testi-quote { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.75); margin-bottom: 24px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: var(--white); flex-shrink: 0;
+  }
+  .testi-name { font-size: 14px; font-weight: 600; color: var(--white); }
+  .testi-role { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .testi-stars { color: var(--gold); font-size: 12px; margin-bottom: 16px; }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 100px 8%;
+    text-align: center;
+    max-width: 1280px; margin: 0 auto;
+  }
+  .cta-section h2 { font-family: 'DM Serif Display', serif; font-size: clamp(30px, 4vw, 52px); color: var(--navy); margin-bottom: 18px; letter-spacing: -1px; line-height: 1.1; }
+  .cta-section p { font-size: 17px; color: var(--text-muted); max-width: 500px; margin: 0 auto 36px; line-height: 1.65; }
+  .cta-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .cta-input {
+    padding: 13px 18px; border-radius: 7px; border: 1px solid var(--border);
+    font-size: 15px; font-family: 'DM Sans', sans-serif; width: 280px;
+    background: var(--white); color: var(--navy); outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-input:focus { border-color: var(--navy); }
+  .cta-note { font-size: 13px; color: var(--text-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 40px 8%;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  footer .logo { color: var(--white); font-size: 18px; }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.4); }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { text-decoration: none; font-size: 13px; color: rgba(255,255,255,0.4); transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .features-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .features-grid, .testi-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Project<span>Flow</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Features</a></li>
+    <li><a href="#">Solutions</a></li>
+    <li><a href="#">Enterprise</a></li>
+    <li><a href="#">Pricing</a></li>
+  </ul>
+  <button class="nav-cta">Start Free Trial</button>
+</nav>
+
+<!-- HERO -->
+<section style="background: var(--cream);">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Trusted by 12,000+ teams</div>
+      <h1>Deliver projects <em>on time,</em> every time.</h1>
+      <p>ProjectFlow brings your team's work into one intelligent workspace — plans, timelines, and reports that adapt as your projects evolve.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Start Free Trial →</button>
+        <button class="btn-secondary">
+          <div class="play-icon"></div>
+          Watch Demo
+        </button>
+      </div>
+      <div class="hero-social-proof">
+        <div class="avatars">
+          <div class="avatar avatar-1"></div>
+          <div class="avatar avatar-2"></div>
+          <div class="avatar avatar-3"></div>
+          <div class="avatar avatar-4"></div>
+        </div>
+        <div class="proof-text">
+          <div class="stars">★★★★★</div>
+          <div><strong>4.9/5</strong> from over 3,200 reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div style="position: relative; padding: 24px 14px 24px 0;">
+        <div class="floating-notif">
+          <div class="notif-dot"></div>
+          Sprint completed — 2 mins ago
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dc-header">
+            <div class="dc-title">Q4 Product Roadmap</div>
+            <div class="dc-date">Oct – Dec 2025</div>
+          </div>
+
+          <div class="progress-list">
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Mobile App Redesign</span>
+                <span>87%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill fill-navy" style="width:87%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>API Integration Layer</span>
+                <span>62%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill fill-gold" style="width:62%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Analytics Dashboard</span>
+                <span>41%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill fill-teal" style="width:41%"></div></div>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-num">24</div>
+              <div class="stat-lbl">Active Tasks</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">7</div>
+              <div class="stat-lbl">Team Members</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">3</div>
+              <div class="stat-lbl">Days Left</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-badge">
+          <span class="badge-icon">✓</span>
+          On track for deadline
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<div class="logos-strip">
+  <p>Trusted by leading teams at</p>
+  <div class="logo-item">Meridian</div>
+  <div class="logo-item">Vertex Co.</div>
+  <div class="logo-item">Arcadia</div>
+  <div class="logo-item">Halcyon</div>
+  <div class="logo-item">Northgate</div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-label">Platform Features</div>
+  <div class="section-title">Everything your team needs to move faster.</div>
+  <div class="features-grid">
+
+    <div class="feature-card featured">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </div>
+      <div class="feature-title">Smart Scheduling</div>
+      <div class="feature-desc">Automatically adjust timelines based on team capacity, blockers, and project dependencies — no manual juggling required.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </div>
+      <div class="feature-title">Real-time Tracking</div>
+      <div class="feature-desc">Monitor progress across every project, milestone, and task as it happens — with live dashboards visible to the whole team.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="feature-title">Team Workload View</div>
+      <div class="feature-desc">See who's overloaded and who has capacity, then rebalance assignments in one drag-and-drop move.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="feature-title">Executive Reporting</div>
+      <div class="feature-desc">One-click reports built for leadership. Present portfolio health, velocity, and risk with professional clarity.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div class="feature-title">Integrations Hub</div>
+      <div class="feature-desc">Connect with Slack, Jira, GitHub, Google Workspace, and 80+ tools your team already uses — without switching context.</div>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="feature-title">Enterprise Security</div>
+      <div class="feature-desc">SOC 2 Type II certified with SSO, role-based access controls, audit logs, and data residency options for regulated industries.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label">Customer Stories</div>
+    <div class="section-title">Trusted by teams who deliver.</div>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"We cut our project overruns by 40% in the first quarter alone. ProjectFlow gave our PMs the visibility they'd been missing for years."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#3B5998;">SA</div>
+          <div>
+            <div class="testi-name">Sarah Alderton</div>
+            <div class="testi-role">VP of Operations, Meridian Group</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"The executive reporting alone is worth it. I can walk into a board meeting and show real-time portfolio health without preparing a deck."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#2E8B57;">JR</div>
+          <div>
+            <div class="testi-name">James Rutherford</div>
+            <div class="testi-role">CTO, Arcadia Technologies</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Our distributed team across 4 time zones finally feels like they're in the same room. The workload view changed how we plan every sprint."</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#7B68EE;">ML</div>
+          <div>
+            <div class="testi-name">Maya Lindqvist</div>
+            <div class="testi-role">Head of Delivery, Northgate Consulting</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to deliver with confidence?</h2>
+  <p>Join 12,000+ teams using ProjectFlow to ship projects on time and within budget.</p>
+  <div class="cta-form">
+    <input class="cta-input" type="email" placeholder="Enter your work email" />
+    <button class="btn-primary">Get Started Free</button>
+  </div>
+  <div class="cta-note">No credit card required · 14-day free trial · Cancel anytime</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Project<span style="color:var(--gold);">Flow</span></div>
+  <p>© 2025 ProjectFlow Inc. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Security</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>
